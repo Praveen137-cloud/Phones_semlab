@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phonia | Mobile Sales & Service</title>
+    <style>
+        /* CSS Styles */
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #f4f4f4;
+            --text-color: #333;
+            --accent-color: #ff9800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 86, 179, 0.8), rgba(0, 86, 179, 0.8)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e68a00;
+        }
+
+        /* Generic Section Styles */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+        }
+
+        /* Services Section */
+        #services {
+            background: var(--secondary-color);
+            max-width: 100%;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Products Section */
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #eaeaea;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--primary-color);
+            color: #fff;
+            max-width: 100%;
+            padding: 60px 20px;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-title {
+            color: #fff;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .contact-form button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #222;
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links li {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">Phonia</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Welcome to Phonia</h1>
+        <p>Your ultimate destination for the latest smartphones, premium accessories, and expert mobile repair services.</p>
+        <a href="#services" class="btn">Explore Services</a>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Our Repair Services</h2>
+        <div class="services-container">
+            <div class="service-card">
+                <h3>Screen Replacement</h3>
+                <p>Cracked screen? We offer fast and reliable screen replacements for all major smartphone brands.</p>
+            </div>
+            <div class="service-card">
+                <h3>Battery Replacement</h3>
+                <p>Phone dying too fast? Get a genuine battery replacement to restore your phone's lifespan.</p>
+            </div>
+            <div class="service-card">
+                <h3>Water Damage Repair</h3>
+                <p>Accidentally dropped your phone in water? Our experts can help salvage and repair your device.</p>
+            </div>
+            <div class="service-card">
+                <h3>Software Troubleshooting</h3>
+                <p>From frozen screens to OS updates, we handle all software-related issues quickly.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="products-container">
+            <div class="product-card">
+                <div class="product-placeholder">[Image: Latest Smartphone]</div>
+                <h3>Brand New Smartphones</h3>
+                <p>Explore the latest models from Apple, Samsung, Google, and more at competitive prices.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-placeholder">[Image: Phone Cases]</div>
+                <h3>Premium Cases</h3>
+                <p>Protect your device in style with our wide selection of durable and aesthetic phone cases.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-placeholder">[Image: Earbuds/Chargers]</div>
+                <h3>Mobile Accessories</h3>
+                <p>Chargers, power banks, screen protectors, and wireless earbuds to enhance your experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title contact-title">Visit Us / Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Phonia Mobile Hub</h3>
+                <p><br><strong>Address:</strong> 123 Tech Avenue, Silicon City, SC 45678</p>
+                <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                <p><strong>Email:</strong> support@phonia.com</p>
+                <p><strong>Hours:</strong> Mon - Sat: 9:00 AM - 8:00 PM</p>
+            </div>
+            <div class="contact-form">
+                <h3>Send us a message</h3><br>
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea rows="4" placeholder="How can we help you?" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Phonia Mobile Sales & Service. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
